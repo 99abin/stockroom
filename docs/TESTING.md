@@ -60,7 +60,7 @@ The stopped localhost service gives connection refused; the HTTPS nginx endpoint
 For R2, while the app is running:
 
 ```bash
-sudo systemctl kill --kill-whom=main --signal=SIGKILL stockroom
+sudo systemctl kill --kill-who=main --signal=SIGKILL stockroom
 sudo systemctl status stockroom --no-pager
 curl --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health/ready
 sudo systemctl show stockroom -p NRestarts

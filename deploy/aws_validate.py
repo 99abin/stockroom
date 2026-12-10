@@ -131,7 +131,7 @@ def main():
     check('Restart and persistence', recovered[0] == 200 and recovered[1]['product']['quantity'] == 3,
           f'Product ID {product_id} and quantity 3 persist in RDS after service stop/start')
     before = int(subprocess.check_output(['systemctl', 'show', 'stockroom', '-p', 'NRestarts', '--value']))
-    subprocess.run(['systemctl', 'kill', '--kill-whom=main', '--signal=SIGKILL', 'stockroom'], check=True)
+    subprocess.run(['systemctl', 'kill', '--kill-who=main', '--signal=SIGKILL', 'stockroom'], check=True)
     for _ in range(30):
         count = int(subprocess.check_output(['systemctl', 'show', 'stockroom', '-p', 'NRestarts', '--value']))
         if count > before:
