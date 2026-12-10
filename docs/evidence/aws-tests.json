@@ -1,0 +1,197 @@
+{
+  "environment": "AWS EC2 / RDS PostgreSQL / private S3",
+  "results": [
+    {
+      "test": "Readiness",
+      "passed": true,
+      "detail": "HTTP 200 from deployed EC2 application",
+      "timestamp": "2026-12-10T12:50:32.646625+00:00"
+    },
+    {
+      "test": "Register A",
+      "passed": true,
+      "detail": "HTTP 201",
+      "timestamp": "2026-12-10T12:50:32.780332+00:00"
+    },
+    {
+      "test": "Login A",
+      "passed": true,
+      "detail": "HTTP 200; token omitted",
+      "timestamp": "2026-12-10T12:50:32.914710+00:00"
+    },
+    {
+      "test": "Register B",
+      "passed": true,
+      "detail": "HTTP 201",
+      "timestamp": "2026-12-10T12:50:33.045797+00:00"
+    },
+    {
+      "test": "Login B",
+      "passed": true,
+      "detail": "HTTP 200; token omitted",
+      "timestamp": "2026-12-10T12:50:33.177455+00:00"
+    },
+    {
+      "test": "Missing token",
+      "passed": true,
+      "detail": "HTTP 401",
+      "timestamp": "2026-12-10T12:50:33.180125+00:00"
+    },
+    {
+      "test": "Fabricated token",
+      "passed": true,
+      "detail": "HTTP 401",
+      "timestamp": "2026-12-10T12:50:33.185838+00:00"
+    },
+    {
+      "test": "Create product",
+      "passed": true,
+      "detail": "HTTP 201",
+      "timestamp": "2026-12-10T12:50:33.199382+00:00"
+    },
+    {
+      "test": "Read product",
+      "passed": true,
+      "detail": "Same SKU returned",
+      "timestamp": "2026-12-10T12:50:33.207534+00:00"
+    },
+    {
+      "test": "Cross-user read",
+      "passed": true,
+      "detail": "HTTP 404",
+      "timestamp": "2026-12-10T12:50:33.215360+00:00"
+    },
+    {
+      "test": "Cross-user update",
+      "passed": true,
+      "detail": "HTTP 404",
+      "timestamp": "2026-12-10T12:50:33.223581+00:00"
+    },
+    {
+      "test": "Cross-user delete",
+      "passed": true,
+      "detail": "HTTP 404",
+      "timestamp": "2026-12-10T12:50:33.231536+00:00"
+    },
+    {
+      "test": "Cross-user image",
+      "passed": true,
+      "detail": "HTTP 404",
+      "timestamp": "2026-12-10T12:50:33.239546+00:00"
+    },
+    {
+      "test": "Negative quantity",
+      "passed": true,
+      "detail": "HTTP 400",
+      "timestamp": "2026-12-10T12:50:33.247301+00:00"
+    },
+    {
+      "test": "Update stock",
+      "passed": true,
+      "detail": "Quantity 20 to 3; low stock",
+      "timestamp": "2026-12-10T12:50:33.261487+00:00"
+    },
+    {
+      "test": "Dashboard value",
+      "passed": true,
+      "detail": "3 units x USD 12.50 = USD 37.50",
+      "timestamp": "2026-12-10T12:50:33.269267+00:00"
+    },
+    {
+      "test": "Search",
+      "passed": true,
+      "detail": "Search returns one product",
+      "timestamp": "2026-12-10T12:50:33.286624+00:00"
+    },
+    {
+      "test": "Image upload",
+      "passed": true,
+      "detail": "PNG accepted and normalized",
+      "timestamp": "2026-12-10T12:50:33.539498+00:00"
+    },
+    {
+      "test": "Private image read",
+      "passed": true,
+      "detail": "Authenticated HTTP 200 with JPEG bytes",
+      "timestamp": "2026-12-10T12:50:33.640240+00:00"
+    },
+    {
+      "test": "RDS runtime user",
+      "passed": true,
+      "detail": "Limited stockroom_app user; no schema CREATE privilege",
+      "timestamp": "2026-12-10T12:50:34.098533+00:00"
+    },
+    {
+      "test": "PostgreSQL TLS",
+      "passed": true,
+      "detail": "Encrypted connection with verify-full and regional RDS CA",
+      "timestamp": "2026-12-10T12:50:34.098578+00:00"
+    },
+    {
+      "test": "Real S3 object",
+      "passed": true,
+      "detail": "Private JPEG object exists; SSE-S3 AES256",
+      "timestamp": "2026-12-10T12:50:34.345967+00:00"
+    },
+    {
+      "test": "Stopped process failure",
+      "passed": true,
+      "detail": "Connection refused while service stopped",
+      "timestamp": "2026-12-10T12:50:34.875295+00:00"
+    },
+    {
+      "test": "Restart and persistence",
+      "passed": true,
+      "detail": "Product ID 4 and quantity 3 persist in RDS after service stop/start",
+      "timestamp": "2026-12-10T12:50:36.010881+00:00"
+    },
+    {
+      "test": "Automatic crash recovery",
+      "passed": true,
+      "detail": "systemd restarted killed Gunicorn; original product is still accessible",
+      "timestamp": "2026-12-10T12:50:43.195928+00:00"
+    },
+    {
+      "test": "Image deletion",
+      "passed": true,
+      "detail": "HTTP 204",
+      "timestamp": "2026-12-10T12:50:43.408526+00:00"
+    },
+    {
+      "test": "S3 cleanup",
+      "passed": true,
+      "detail": "Deleted image object no longer exists in S3",
+      "timestamp": "2026-12-10T12:50:43.501196+00:00"
+    },
+    {
+      "test": "Delete product",
+      "passed": true,
+      "detail": "HTTP 204",
+      "timestamp": "2026-12-10T12:50:43.532958+00:00"
+    },
+    {
+      "test": "Deleted product missing",
+      "passed": true,
+      "detail": "HTTP 404",
+      "timestamp": "2026-12-10T12:50:43.541838+00:00"
+    },
+    {
+      "test": "Activity history",
+      "passed": true,
+      "detail": "Changes recorded in RDS",
+      "timestamp": "2026-12-10T12:50:43.552117+00:00"
+    },
+    {
+      "test": "Logout",
+      "passed": true,
+      "detail": "HTTP 204",
+      "timestamp": "2026-12-10T12:50:43.561747+00:00"
+    },
+    {
+      "test": "Revoked token",
+      "passed": true,
+      "detail": "HTTP 401",
+      "timestamp": "2026-12-10T12:50:43.567384+00:00"
+    }
+  ]
+}

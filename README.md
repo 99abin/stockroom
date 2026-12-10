@@ -2,7 +2,11 @@
 
 A personal inventory manager built for an AWS Academy Cloud Computing final assignment. Register, sign in, manage products, upload images, monitor stock levels, and review recent changes through a responsive browser interface or REST API.
 
-**Status:** application implemented; local validation is documented in [VALIDATION.md](docs/VALIDATION.md). AWS deployment, permission checks, and AWS evidence are still pending. The architecture below is a deployment design, not an as-built claim.
+**Status:** deployed and verified in AWS Academy on 10 December 2026. **32 live AWS checks passed**, alongside 30 local tests. See the [final as-built architecture](docs/AS_BUILT.md), [AWS results](docs/AWS_RESULTS.md), and [local validation](docs/VALIDATION.md).
+
+**Lab endpoint:** https://54.234.140.107 — restricted to the student's configured IP and available only while the lab/resources remain active. It uses a self-signed lab HTTPS certificate, so a browser trust warning is expected. The public repository and exported evidence remain usable after cleanup.
+
+![Stockroom dashboard deployed on AWS](docs/evidence/aws-dashboard.png)
 
 ## Why this project
 
@@ -41,7 +45,7 @@ python -m pytest -q
 node --check stockroom/static/app.js
 ```
 
-## Proposed AWS architecture
+## Deployed AWS architecture
 
 ```mermaid
 flowchart TD
@@ -56,7 +60,7 @@ flowchart TD
     R -.-> C
 ```
 
-All AWS resources must be in **us-east-1**. EC2 and RDS must have compatible VPC/subnet networking. VPC permissions, subnet availability, security group editing, instance-profile attachment, RDS options, S3 data access, and CloudWatch permissions must be verified in the actual sandbox. The read-only preflight script helps inspect availability; successful reads do not prove write permissions.
+All deployed AWS resources are in **us-east-1**. Existing default VPC subnets and their internet route were inspected; actual security group creation, instance-profile attachment, RDS provisioning, S3 data access and CloudWatch log delivery succeeded. Recheck these permissions and networking in each new sandbox session. Successful read-only preflight checks alone do not prove write permissions. See [AS_BUILT.md](docs/AS_BUILT.md) for the observed configuration and limits.
 
 | Service/component | Purpose | Trade-off |
 | --- | --- | --- |
@@ -76,12 +80,14 @@ No load balancer, autoscaling, domain registration, or multi-region setup is req
 | `stockroom/` | Flask app, models, REST endpoints, image adapters, browser interface |
 | `tests/` | Functional, authentication, isolation, upload, persistence, failure and adapter tests |
 | `deploy/` | Read-only preflight, nginx/systemd configuration, CloudWatch Agent configuration |
-| `docs/DEPLOYMENT.md` | Sandbox verification and EC2/RDS/S3 setup |
+| `docs/DEPLOYMENT.md` | Sandbox verification and manual EC2/RDS/S3 setup |
+| `docs/AUTOMATED_DEPLOYMENT.md` | Actual scripted provisioning and secure bootstrap workflow |
+| `docs/AWS_RESULTS.md` | 32 passing live AWS checks and exported evidence |
 | `docs/API.md` | Endpoints, request shapes, examples, status codes |
 | `docs/TESTING.md` | Assignment testing and AWS evidence checklist |
 | `docs/DEMO.md` | 3–5 minute video outline and grading checklist |
 | `docs/CLEANUP.md` | Resource removal instructions |
-| `docs/AS_BUILT.md` | Template to complete after actual AWS deployment |
+| `docs/AS_BUILT.md` | Final observed AWS architecture and resource configuration |
 
 ## Configuration
 
@@ -107,4 +113,4 @@ Database transactions and S3 writes are separate operations. Best-effort image c
 - [Flask: security considerations](https://flask.palletsprojects.com/en/stable/web-security/)
 - [Boto3: S3 reference](https://docs.aws.amazon.com/boto3/latest/reference/services/s3.html)
 
-Before submission: finish the as-built diagram, collect real AWS evidence, verify the public GitHub/video links in an incognito browser, and clean up paid resources after recording.
+The as-built diagram and real AWS evidence are included. Before submission: record the 3–5 minute video, verify the public GitHub/video links in a signed-out browser, and clean up paid resources after recording. Do not wait until the session expires to save evidence.

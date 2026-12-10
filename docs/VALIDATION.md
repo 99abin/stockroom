@@ -20,4 +20,4 @@ Date: 10 December 2026. Environment: Python 3.10.12, SQLite, local file storage,
 
 The browser check identified and corrected a modern HTML pattern incompatibility in the SKU field and an offscreen accessibility label causing mobile page overflow. Screenshots/traces contain local test state and are excluded from Git by default.
 
-PostgreSQL/RDS connectivity, EC2 network/firewall behavior, instance-role permissions, S3 operations, CloudWatch ingestion, TLS deployment, systemd automatic recovery and sandbox deletion behavior remain unverified in AWS. Follow DEPLOYMENT.md and TESTING.md and record actual results; do not interpret the mocked S3/database checks as proof of these integrations.
+Subsequently, the app was deployed to real EC2, RDS PostgreSQL, private S3 and CloudWatch. The separate live run passed 32 checks; see [AWS_RESULTS.md](AWS_RESULTS.md) and [AS_BUILT.md](AS_BUILT.md). The local mocked tests remain local engineering checks and are not used as substitutes for AWS evidence. Whole-session destruction/redeployment was not tested.

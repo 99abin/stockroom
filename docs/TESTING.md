@@ -1,5 +1,7 @@
 # Testing and evidence
 
+The completed live deployment passed 32 checks. See [AWS_RESULTS.md](AWS_RESULTS.md) and [the raw report](evidence/aws-tests.json). The matrix below is a reproduction/evidence plan, including optional cases beyond the final live run.
+
 Automated local tests are useful engineering checks, but **they are not AWS deployment evidence**. Record actual timestamps, expected/actual results, and screenshots/logs while the AWS session is still running. Hide Authorization headers, passwords, connection strings, private keys, temporary credentials, and LabIDEURL. Avoid exposing real personal account data in the demo.
 
 ## Local tests

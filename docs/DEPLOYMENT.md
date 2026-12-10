@@ -1,6 +1,6 @@
 # AWS Learner Lab deployment
 
-This runbook is prepared, not verified in your sandbox. Work in `us-east-1` and collect evidence before the session timer expires. An AWS service being listed does not guarantee each action is allowed. Do not begin by creating resources blindly.
+The actual deployment used the [automated workflow](AUTOMATED_DEPLOYMENT.md); the observed result is documented in [AS_BUILT.md](AS_BUILT.md). The steps below remain a manual deployment alternative; not every Console click or manual command was used verbatim. Work in `us-east-1` and collect evidence before the session timer expires. An AWS service being listed does not guarantee each action is allowed. Do not begin by creating resources blindly.
 
 ## 1. Verify the lab
 

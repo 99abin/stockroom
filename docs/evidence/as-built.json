@@ -1,0 +1,141 @@
+{
+  "captured_at": "2026-12-10T12:50:45.341000+00:00",
+  "region": "us-east-1",
+  "application_commit": "88015e8ec19455e87272d5b4a4be2f450d83a1e9",
+  "ec2": {
+    "instance_id": "i-01d59c318b4aadcea",
+    "instance_type": "t3.micro",
+    "ami": "ami-055190852d0d98467",
+    "vpc": "vpc-0ad7dcd7bfc026b09",
+    "subnet": "subnet-01ebd255af566cc71",
+    "availability_zone": "us-east-1a",
+    "public_ip": "54.234.140.107",
+    "metadata_tokens": "required",
+    "instance_profile": "LabInstanceProfile",
+    "root_volume_delete_on_termination": true
+  },
+  "rds": {
+    "DBInstanceIdentifier": "stockroom-db-4bdf7db1",
+    "DBInstanceClass": "db.t3.micro",
+    "Engine": "postgres",
+    "EngineVersion": "16.16",
+    "DBInstanceStatus": "available",
+    "AllocatedStorage": 20,
+    "StorageType": "gp2",
+    "StorageEncrypted": true,
+    "MultiAZ": false,
+    "PubliclyAccessible": false,
+    "MonitoringInterval": 0
+  },
+  "db_subnet_group": "stockroom-subnets-4bdf7db1",
+  "security_groups": [
+    {
+      "id": "sg-0744c8146fb4f724f",
+      "name": "stockroom-web",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "ipv4_sources": [
+            "student public IPv4 /32"
+          ],
+          "source_groups": []
+        },
+        {
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "ipv4_sources": [
+            "student public IPv4 /32"
+          ],
+          "source_groups": []
+        }
+      ]
+    },
+    {
+      "id": "sg-01d6bf9df22845ef7",
+      "name": "stockroom-db",
+      "inbound": [
+        {
+          "protocol": "tcp",
+          "from_port": 5432,
+          "to_port": 5432,
+          "ipv4_sources": [],
+          "source_groups": [
+            "sg-0744c8146fb4f724f"
+          ]
+        }
+      ]
+    }
+  ],
+  "s3": {
+    "bucket": "stockroom-lab-4bdf7db1",
+    "block_public_access": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    },
+    "encryption": {
+      "Rules": [
+        {
+          "ApplyServerSideEncryptionByDefault": {
+            "SSEAlgorithm": "AES256"
+          },
+          "BucketKeyEnabled": false,
+          "BlockedEncryptionTypes": {
+            "EncryptionType": [
+              "SSE-C"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "cloudwatch": {
+    "agent_status": "active",
+    "group": "/stockroom/application",
+    "stream_count": 1,
+    "request_events_observed": 8,
+    "sample_events": [
+      {
+        "timestamp": 1796907035074,
+        "message": "[2026-12-10 12:50:34 +0000] [3890] [INFO] Shutting down: Master"
+      },
+      {
+        "timestamp": 1796907035074,
+        "message": "[2026-12-10 12:50:35 +0000] [3951] [INFO] Starting gunicorn 23.0.0"
+      },
+      {
+        "timestamp": 1796907035074,
+        "message": "[2026-12-10 12:50:35 +0000] [3951] [INFO] Listening at: http://127.0.0.1:8000 (3951)"
+      },
+      {
+        "timestamp": 1796907035074,
+        "message": "[2026-12-10 12:50:35 +0000] [3951] [INFO] Using worker: gthread"
+      },
+      {
+        "timestamp": 1796907036077,
+        "message": "[2026-12-10 12:50:35 +0000] [3954] [INFO] Booting worker with pid: 3954"
+      },
+      {
+        "timestamp": 1796907036077,
+        "message": "2026-12-10 12:50:35,949 INFO request_id=1e2159c28a13440eac262f9cef326b49 method=GET path=/health/ready status=200 duration_ms=54.6"
+      },
+      {
+        "timestamp": 1796907037080,
+        "message": "2026-12-10 12:50:36,009 INFO request_id=c9b649fee7c84c249188915eb81c58f6 method=GET path=/api/products/4 status=200 duration_ms=56.7"
+      },
+      {
+        "timestamp": 1796907037080,
+        "message": "[2026-12-10 12:50:36 +0000] [3954] [INFO] Parent changed, shutting down: <Worker 3954>"
+      }
+    ]
+  },
+  "https": {
+    "certificate_type": "self-signed lab certificate",
+    "listener": 443,
+    "certificate_details": "notBefore=Dec 10 12:32:42 2026 GMT\nnotAfter=Dec 12 12:32:42 2026 GMT\nsha256 Fingerprint=E4:93:9C:CD:0B:63:7B:18:2B:C6:C3:54:49:1D:75:22:AC:B8:92:C6:A5:AF:63:C9:0E:EE:95:8A:F1:CF:C5:5E"
+  }
+}
