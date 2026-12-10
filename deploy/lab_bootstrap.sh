@@ -6,7 +6,11 @@ apt-get update
 apt-get install -y python3-venv python3-pip git nginx openssl curl
 id stockroom >/dev/null 2>&1 || useradd --system --home /opt/stockroom --shell /usr/sbin/nologin stockroom
 if [ ! -d /opt/stockroom/.git ]; then
-  git clone https://github.com/99abin/stockroom.git /opt/stockroom
+  python3 - "$1" <<'BOOTSTRAP_SOURCE'
+import boto3,sys
+boto3.client('s3',region_name='us-east-1').download_file(sys.argv[1],'bootstrap/source.bundle','/tmp/stockroom-source.bundle')
+BOOTSTRAP_SOURCE
+  git clone /tmp/stockroom-source.bundle /opt/stockroom
 fi
 python3 -m venv /opt/stockroom/.venv
 /opt/stockroom/.venv/bin/pip install -r /opt/stockroom/requirements.txt

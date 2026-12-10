@@ -121,6 +121,10 @@ def provision(client_ip):
         state['db_id'] = db_id; save(); log('STARTED private Single-AZ RDS PostgreSQL db.t3.micro / 20 GB gp2')
     payload = dict(db_id=state['db_id'], master_password=state['master_password'], app_password=state['app_password'])
     s3.put_object(Bucket=bucket, Key='bootstrap/config.json', Body=json.dumps(payload).encode(), ServerSideEncryption='AES256')
+    bundle = ROOT.parent / 'source.bundle'
+    if not bundle.is_file():
+        raise RuntimeError('source.bundle is required for private S3 source installation')
+    s3.upload_file(str(bundle), bucket, 'bootstrap/source.bundle', ExtraArgs={'ServerSideEncryption': 'AES256'})
     for filename in ['lab_bootstrap.sh', 'instance_configure.py']:
         s3.put_object(Bucket=bucket, Key='bootstrap/' + filename, Body=(ROOT / filename).read_bytes(), ServerSideEncryption='AES256')
     if 'instance_id' not in state:
