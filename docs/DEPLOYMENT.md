@@ -9,13 +9,14 @@ All resources use **us-east-1** in AWS Academy. The implementation below was use
 - Existing `LabInstanceProfile` / `LabRole` and `vockey`.
 - Permission to create EC2, security groups, RDS/subnet groups, S3 objects/buckets and CloudWatch logs, and to use Systems Manager.
 
-The inspection command checks the network, instance profile, Ubuntu AMI and supported PostgreSQL version. Successful inspection alone does not prove every create/data-plane permission.
+The inspection command checks the network, Ubuntu AMI and supported PostgreSQL version. EC2 validates the existing instance profile during launch. Successful inspection alone does not prove every create/data-plane permission.
 
 ## Provision
 
 ```bash
 git clone https://github.com/99abin/stockroom.git
 cd stockroom
+git bundle create source.bundle main
 python3 deploy/lab_deploy.py inspect
 python3 deploy/lab_deploy.py provision --client-ip YOUR_PUBLIC_IPV4
 python3 deploy/lab_deploy.py status
@@ -33,7 +34,7 @@ The script provisions:
 | RDS | Supported PostgreSQL 16 version, db.t3.micro, 20 GB gp2, encryption, Single-AZ, public access disabled, enhanced monitoring disabled |
 | S3 | Private bucket, SSE-S3, all public-access blocks enabled |
 
-`lab_bootstrap.sh` installs the application, nginx and dependencies. `instance_configure.py` waits for RDS, creates the schema and restricted runtime database user, verifies the RDS TLS certificate, and writes the protected runtime environment file. systemd starts Gunicorn on localhost:8000; nginx exposes HTTPS:443. The CloudWatch Agent forwards application logs to `/stockroom/application`.
+`source.bundle` packages the committed application for transfer through the private S3 bucket. EC2 installs that bundle without contacting GitHub. `lab_bootstrap.sh` installs the application, nginx and dependencies. `instance_configure.py` waits for RDS, creates the schema and restricted runtime database user, verifies the RDS TLS certificate, and writes the protected runtime environment file. systemd starts Gunicorn on localhost:8000; nginx exposes HTTPS:443. The CloudWatch Agent forwards application logs to `/stockroom/application`.
 
 Open `https://EC2_PUBLIC_IP` after installation. A browser warning is expected for the self-signed certificate generated for that IP. Register an account and exercise the application. The original public certificate is preserved in `evidence/stockroom.crt`; a new deployment generates a new certificate and endpoint.
 

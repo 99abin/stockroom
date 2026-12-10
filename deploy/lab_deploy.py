@@ -54,9 +54,7 @@ def inspect():
     main = next(t for t in routes if any(a.get('Main') for a in t['Associations']))
     if not any(r.get('DestinationCidrBlock') == '0.0.0.0/0' and r.get('GatewayId', '').startswith('igw-') and r['State'] == 'active' for r in main['Routes']):
         raise RuntimeError('Default route does not lead to an active internet gateway')
-    profile = boto3.client('iam', region_name=REGION).get_instance_profile(InstanceProfileName='LabInstanceProfile')
-    if not profile['InstanceProfile']['Roles']:
-        raise RuntimeError('Lab instance profile has no role')
+    # EC2 RunInstances validates the existing profile; avoid the global IAM endpoint.
     options = rds.get_paginator('describe_orderable_db_instance_options').paginate(Engine='postgres', DBInstanceClass='db.t3.micro')
     versions = {o['EngineVersion'] for p in options for o in p['OrderableDBInstanceOptions']
                 if o['StorageType'] == 'gp2' and o['EngineVersion'].startswith('16.') and all(v.isdigit() for v in o['EngineVersion'].split('.'))}
@@ -70,7 +68,7 @@ def inspect():
     state.update(vpc=vpc, subnet_ids=[s['SubnetId'] for s in sorted(subnets, key=lambda s: s['AvailabilityZone'])],
                  ami=image['ImageId'], root_device=image['RootDeviceName'], engine_version=version)
     save()
-    log(f'PASS default VPC {vpc}: {len(subnets)} subnets, active internet route, LabInstanceProfile, Ubuntu AMI, PostgreSQL {version}')
+    log(f'PASS default VPC {vpc}: {len(subnets)} subnets, active internet route, Ubuntu AMI, PostgreSQL {version}')
 
 
 def provision(client_ip):

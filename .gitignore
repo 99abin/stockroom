@@ -15,3 +15,5 @@ node_modules/
 output/
 dist/
 docs/evidence/*
+
+source.bundle
