@@ -10,7 +10,7 @@ if [ ! -d /opt/stockroom/.git ]; then
 import boto3,sys
 boto3.client('s3',region_name='us-east-1').download_file(sys.argv[1],'bootstrap/source.bundle','/tmp/stockroom-source.bundle')
 BOOTSTRAP_SOURCE
-  git clone /tmp/stockroom-source.bundle /opt/stockroom
+  git clone -b main /tmp/stockroom-source.bundle /opt/stockroom
 fi
 python3 -m venv /opt/stockroom/.venv
 /opt/stockroom/.venv/bin/pip install -r /opt/stockroom/requirements.txt
