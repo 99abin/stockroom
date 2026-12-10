@@ -1,0 +1,17 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+instance/
+*.sqlite*
+*.db
+*.pem
+*.key
+node_modules/
+.playwright-cli/
+output/
+docs/evidence/*
+!docs/evidence/README.md

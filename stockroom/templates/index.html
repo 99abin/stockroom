@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d72"><meta name="description" content="Stockroom: a simple inventory workspace for products, stock levels, and product images.">
+  <title>Stockroom — Inventory workspace</title>
+  <link rel="icon" href="/static/box.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+<div id="auth-view" class="auth-layout">
+  <section class="auth-story">
+    <a class="brand" href="/"><img src="/static/box.svg" alt="" width="38" height="38">Stockroom<span class="brand-dot"></span></a>
+    <div class="story-copy"><span class="story-tag">A little order goes a long way.</span><h1>A place for<br>every product.</h1><p>Keep your inventory organised, your stock in sight, and your next decision simple.</p>
+    <div class="shelf" aria-hidden="true"><div class="shelf-box b1"><span>SR / 01</span></div><div class="shelf-box b2"><span>SR / 02</span></div><div class="shelf-box b3"><span>SR / 03</span></div><div class="shelf-line"></div></div></div>
+    <p class="story-footer">Your products. Your workspace.</p>
+  </section>
+  <main class="auth-main"><div class="auth-card"><span class="small-label">Inventory, under control</span><h2 id="auth-title">Welcome back.</h2><p id="auth-subtitle" class="muted">Sign in to pick up where you left off.</p>
+  <form id="auth-form">
+    <label id="name-wrap" hidden>Your name<input id="auth-name" name="name" autocomplete="name" maxlength="80"></label>
+    <label>Email address<input id="auth-email" name="email" type="email" placeholder="you@example.com" autocomplete="username" maxlength="254" required></label>
+    <label>Password<input id="auth-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" maxlength="128" required></label>
+    <p id="password-hint" class="field-hint" hidden>Use 12–128 characters. A long passphrase works well.</p>
+    <p id="auth-error" class="form-error" role="alert"></p><button id="auth-submit" class="button primary full" type="submit">Sign in</button>
+  </form><p class="auth-switch"><span id="switch-copy">New to Stockroom?</span> <button id="auth-switch" class="text-button" type="button">Create an account</button></p>
+  <div class="auth-note"><span class="mini-box" aria-hidden="true">◇</span><p>One simple workspace for your products, stock levels, and images.</p></div>
+  </div></main>
+</div>
+<div id="workspace" class="workspace" hidden>
+  <aside class="sidebar"><a class="brand" href="/"><img src="/static/box.svg" alt="" width="33" height="33">Stockroom<span class="brand-dot"></span></a>
+  <div class="workspace-label">Your workspace</div><nav aria-label="Main navigation"><button class="nav-item active" data-view="inventory"><span aria-hidden="true">▦</span>Inventory<span id="nav-count" class="nav-count">0</span></button><button class="nav-item" data-view="activity"><span aria-hidden="true">◷</span>Activity</button></nav>
+  <div class="sidebar-bottom"><div class="workspace-tip"><span aria-hidden="true">▤</span><strong>A tidy stockroom</strong><p>Set a reorder level to spot products that need restocking.</p></div><div class="user-block"><span id="avatar" class="avatar">S</span><div><strong id="user-name"></strong><span>Personal workspace</span></div><button id="logout" class="icon-button" aria-label="Sign out" title="Sign out">↪</button></div></div></aside>
+  <main class="main"><header class="topbar"><span id="breadcrumb">Workspace / Inventory</span><span class="topbar-right"><span class="status-dot"></span> Stockroom</span></header>
+  <div class="content"><section class="page-heading"><div><p id="greeting" class="muted">Everything in its place.</p><h1 id="page-title">Your inventory</h1><p id="page-description" class="muted">A clear view of what you have, and what you need.</p></div><button id="add-product" class="button primary"><span aria-hidden="true">＋</span> Add product</button></section>
+  <div id="inventory-view">
+    <section class="stats" aria-label="Inventory summary"><article class="stat"><div><span>Products</span><span class="stat-icon" aria-hidden="true">▦</span></div><strong id="stat-products">0</strong><p>Across your inventory</p></article><article class="stat"><div><span>Units in stock</span><span class="stat-icon teal" aria-hidden="true">▤</span></div><strong id="stat-units">0</strong><p>Ready on the shelves</p></article><article class="stat"><div><span>Inventory value</span><span class="stat-icon purple" aria-hidden="true">＄</span></div><strong id="stat-value">$0.00</strong><p>At your listed unit prices</p></article><article class="stat"><div><span>Needs attention</span><span class="stat-icon amber" aria-hidden="true">!</span></div><strong id="stat-attention">0</strong><p id="attention-detail">No stock alerts</p></article></section>
+    <section class="inventory-panel" aria-label="Product inventory"><div class="panel-title"><h2>All products <span id="total-badge" class="count-badge">0</span></h2><span class="panel-caption">Keep the shelves in check</span></div>
+    <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search by product name or SKU" aria-label="Search by product name or SKU"></label><label class="sr-only" for="category-filter">Category</label><select id="category-filter"><option value="">All categories</option></select><label class="sr-only" for="status-filter">Stock status</label><select id="status-filter"><option value="">All stock levels</option><option value="healthy">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div>
+    <p id="list-error" class="form-error panel-error" role="alert"></p><div class="table-scroll"><table><thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Unit price</th><th scope="col">Stock</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="products-body"></tbody></table></div>
+    <div id="empty-state" class="empty-state" hidden><div class="empty-box" aria-hidden="true">▦</div><h3 id="empty-title">Make room for your first product.</h3><p id="empty-copy">Add a name, SKU, and stock level to get started.</p><button id="empty-add" class="button secondary">Add your first product</button></div>
+    <footer class="table-footer"><span id="result-count">Loading products…</span><div class="pagination"><button id="prev-page" class="button small secondary">Previous</button><span id="page-count">Page 1</span><button id="next-page" class="button small secondary">Next</button></div></footer>
+    </section><div class="under-table"><span aria-hidden="true">ⓘ</span><p>Stock alerts appear when a product reaches its reorder level. Edit a product to set yours.</p></div>
+  </div>
+  <section id="activity-view" class="activity-panel" hidden><h2>Recent activity</h2><p class="muted">The latest 30 changes in your workspace.</p><ol id="activity-list" class="activity-list"></ol><p id="activity-empty" class="muted" hidden>No changes yet. Add a product to start your activity history.</p></section>
+  <footer class="page-footer"><span>Stockroom</span><span>A little more organised.</span></footer></div></main>
+</div>
+<dialog id="product-dialog" aria-labelledby="dialog-title"><form id="product-form"><header class="dialog-header"><div><span class="small-label">Your inventory</span><h2 id="dialog-title">Add a product</h2></div><button id="close-dialog" type="button" class="icon-button" aria-label="Close product editor">×</button></header>
+<div class="dialog-body"><div class="form-grid"><label class="wide">Product name<input id="product-name" name="name" required maxlength="100" placeholder="e.g. Canvas tote bag"></label><label>SKU<input id="product-sku" name="sku" required maxlength="40" pattern="[A-Za-z0-9_-]+" placeholder="e.g. BAG-001"><span class="field-hint">A unique code for this product.</span></label><label>Category<input id="product-category" name="category" required maxlength="60" value="General" list="categories"><datalist id="categories"></datalist></label><label>Unit price (USD)<input id="product-price" name="price" type="number" min="0" max="9999999999.99" step="0.01" value="0.00" required></label><label>Quantity<input id="product-quantity" name="quantity" type="number" min="0" max="1000000" step="1" value="0" required></label><label>Reorder level<input id="product-reorder" name="reorder_level" type="number" min="0" max="1000000" step="1" value="5" required></label><label class="wide">Description <span class="optional">Optional</span><textarea id="product-description" name="description" rows="3" maxlength="1000" placeholder="Add useful details about this product"></textarea></label><label class="wide upload-label">Product image <span class="optional">Optional</span><input id="product-image" type="file" accept="image/jpeg,image/png,image/webp"><span class="field-hint">JPEG, PNG, or WebP. Maximum request size: 5 MB.</span></label></div><label id="remove-image-wrap" class="check-label" hidden><input id="remove-image" type="checkbox">Remove current image</label><p id="product-error" class="form-error" role="alert"></p></div><footer class="dialog-footer"><button id="cancel-dialog" type="button" class="button secondary">Cancel</button><button id="save-product" type="submit" class="button primary">Save product</button></footer></form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><div class="confirm-body"><span class="delete-symbol" aria-hidden="true">!</span><h2 id="delete-title">Delete this product?</h2><p id="delete-copy" class="muted"></p><p class="field-hint">This removes its image too. This action cannot be undone.</p><p id="delete-error" class="form-error" role="alert"></p><div class="confirm-actions"><button id="cancel-delete" class="button secondary">Keep product</button><button id="confirm-delete" class="button danger">Delete product</button></div></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
