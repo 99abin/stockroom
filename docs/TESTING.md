@@ -1,79 +1,52 @@
-# Testing and evidence
+# Testing and results
 
-The completed live deployment passed 32 checks. See [AWS_RESULTS.md](AWS_RESULTS.md) and [the raw report](evidence/aws-tests.json). The matrix below is a reproduction/evidence plan, including optional cases beyond the final live run.
+## Live AWS results
 
-Automated local tests are useful engineering checks, but **they are not AWS deployment evidence**. Record actual timestamps, expected/actual results, and screenshots/logs while the AWS session is still running. Hide Authorization headers, passwords, connection strings, private keys, temporary credentials, and LabIDEURL. Avoid exposing real personal account data in the demo.
+**32/32 checks passed** on real EC2, RDS PostgreSQL and S3 on **10 December 2026, approximately 19:50 WIB**. Individual UTC timestamps and assertions are preserved in [aws-tests.json](evidence/aws-tests.json). Actual network/storage settings and sampled CloudWatch messages are in [as-built.json](evidence/as-built.json).
 
-## Local tests
+| Area | Observed result |
+| --- | --- |
+| Functionality | Registration/login, product CRUD, search, dashboard totals and activity history passed |
+| Persistence | Product ID 4, quantity 3 remained available after an actual service stop/start and master-process crash |
+| Authentication | Missing, fabricated and revoked tokens returned 401 |
+| Authorization | Another user received 404 on read, update, delete and image access |
+| Input validation | Negative quantity returned 400 |
+| S3 | PNG accepted and normalized to JPEG; authenticated image read succeeded; real AES256-encrypted object observed and removed on deletion |
+| Database security | Connection used restricted stockroom_app, without public-schema CREATE privilege; TLS observed with verify-full configuration |
+| Manual recovery | Connection refused while service stopped; readiness and the same record returned after restart |
+| Automatic recovery | Gunicorn master killed; systemd restart count increased; application and original record recovered |
+| Monitoring | CloudWatch Agent active; actual request and Gunicorn lifecycle messages observed |
+
+The dashboard screenshot is [aws-dashboard.png](evidence/aws-dashboard.png). Evidence contains no passwords, access keys, bearer tokens or private keys. `stockroom.crt` is a public certificate.
+
+## Reproduce on AWS
+
+Run through Systems Manager on the deployed EC2 instance as root:
 
 ```bash
+cd /opt/stockroom
+.venv/bin/python deploy/aws_validate.py
+.venv/bin/python deploy/export_evidence.py
+```
+
+The test script creates separate test users and a persistence marker. It uses HTTP requests, actual database queries and S3 operations. It stops only the Stockroom application service, restarts it, then kills its master process to check systemd recovery. Reports are written to `instance/evidence/aws-tests.json` and private S3. Export evidence outside the sandbox before ending the session.
+
+## Local validation
+
+Development validation on Python 3.10.12, SQLite and local image storage passed **30 automated tests**:
+
+```bash
+pip install -r requirements-dev.txt
 python -m pytest -q
 node --check stockroom/static/app.js
 ```
 
-Tests cover validation, CRUD, duplicate constraints, literal search, pagination, stock totals, activity, authentication expiry/revocation, password hashing, per-user isolation including image endpoints, upload checks/limits, SQLite persistence across app instances, simulated database failure/recovery, and mocked S3 interactions. Mocked failures and S3 calls do not establish real AWS connectivity, PostgreSQL behavior, or infrastructure recovery.
+The suite covers CRUD, authentication expiry/revocation, password hashing, per-user ownership including images, duplicate constraints, product validation, search/pagination, upload validation/size limits, persistence across application instances, simulated database outages and mocked S3 calls. Browser checks covered registration/login, image upload, quantity editing, page reload, activity, deletion, logout/re-login and desktop/mobile layout. A separate local Gunicorn stop/restart check preserved the same product.
 
-## Required AWS tests
+## Interpretation and limits
 
-| ID | Steps | Expected result | Evidence |
-| --- | --- | --- | --- |
-| F1 | Register and login in browser/Postman | New account and working protected workspace | Browser and sanitized API status |
-| F2 | POST a product, GET it, PATCH quantity, GET again | 201 then 200; fields match; activity and dashboard update | Request JSON plus response |
-| F3 | Upload PNG, view product image, inspect S3 | Browser image works; private object exists | UI and S3 object list; no secret object URL needed |
-| F4 | Search/filter products; create low/out-of-stock cases | Correct results and stock summary | UI screenshots |
-| F5 | DELETE a disposable product and retrieve it | 204 then 404 | Response statuses |
-| P1 | Create a uniquely named product; record ID/fields; query RDS using psql; restart app; retrieve product | Same ID/fields in RDS and API after restart | Before/after API and database SELECT |
-| S1 | GET `/api/products` with no Authorization header | 401 | Response |
-| S2 | Same request with fabricated token | 401 | Response |
-| S3 | User B tries GET/PATCH/DELETE/image routes for user A's product | 404; A's data unchanged | Sanitized responses under both accounts |
-| S4 | Logout; reuse that token | 401 | Response |
-| S5 | Submit negative quantity, invalid price, fake image, >5 MB upload | 400 or 413 as appropriate | Responses |
-| S6 | Inspect EC2 and RDS groups; inspect S3 Block Public Access | 5432 only from web SG; 8000 closed externally; S3 private | Console evidence |
-| R1 | Stop app via systemd; call API; start app; call API and retrieve P1 product | nginx 502 while stopped; 200 and unchanged product after start | Timestamped stop/failure/start/recovery output |
-| R2 | Kill main app process without `systemctl stop`; wait for systemd | Restart after configured delay; API recovers | Service logs/restart count and API response |
-| O1 | Trigger successful and unauthorized API calls | Real request events arrive in CloudWatch | Log group and matching request IDs/statuses |
-
-Use a disposable test product for delete tests. Keep the P1 persistence product until recording ends. For the RDS check, connect from EC2 using a PostgreSQL client and an interactive password prompt; never put the password on a command line. Example query inside psql:
-
-```sql
-SELECT id, sku, name, quantity, price FROM product ORDER BY id;
-```
-
-For P1 run on EC2:
-
-```bash
-sudo systemctl restart stockroom
-curl http://127.0.0.1:8000/health/ready
-```
-
-For R1 run from the **SSH terminal**, then observe HTTPS from your client. A successful `systemctl` exit is not proof that the app is ready; poll the health endpoint.
-
-```bash
-date -u
-sudo systemctl stop stockroom
-curl --max-time 10 http://127.0.0.1:8000/health/ready
-sudo systemctl start stockroom
-curl --retry 5 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health/ready
-date -u
-```
-
-The stopped localhost service gives connection refused; the HTTPS nginx endpoint gives 502. Both are expected at their respective layers. A deliberate systemd stop does **not** trigger automatic recovery; the `start` command demonstrates manual recovery.
-
-For R2, while the app is running:
-
-```bash
-sudo systemctl kill --kill-who=main --signal=SIGKILL stockroom
-sudo systemctl status stockroom --no-pager
-curl --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health/ready
-sudo systemctl show stockroom -p NRestarts
-```
-
-Record observed recovery time rather than promising an exact number of seconds. Confirm the persistence product is still retrievable. These tests demonstrate application process recovery on a surviving EC2/RDS deployment, not recovery from EC2 loss, RDS loss, or whole-session deletion.
-
-## Results template
-
-| Test ID | UTC time | Expected | Actual | Pass/fail | Evidence filename |
-| --- | --- | --- | --- | --- | --- |
-| F1 | Pending | Account + login | Pending | Pending | Pending |
-
-Complete a row for each performed test. Do not fill pass/fail based only on this plan. Evidence is excluded from Git by default; review/redact it before explicitly adding selected files.
+- Local mocked tests are not substitutes for live AWS evidence. Large-upload rejection, rate limits and token expiry were checked locally; not every local case was repeated against AWS.
+- Security-group and storage configuration evidence is not an external penetration test.
+- Recovery demonstrates application process recovery on surviving EC2/RDS resources. Whole-session deletion, EC2 loss and RDS destruction were not recovery-tested.
+- The original as-built capture labels eight sampled CloudWatch entries as request_events_observed. Two entries contain request IDs; the others are lifecycle logs. Raw messages are preserved, and later exporter code counts request entries separately.
+- The original session subsequently ended. The saved evidence describes the running deployment at capture time; resource deletion after session end has not been independently rechecked.

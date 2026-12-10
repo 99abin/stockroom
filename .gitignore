@@ -15,4 +15,3 @@ node_modules/
 output/
 dist/
 docs/evidence/*
-!docs/evidence/README.md
