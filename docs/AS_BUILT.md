@@ -2,7 +2,7 @@
 
 Deployed and tested in AWS Academy on **10 December 2026**. Metadata was captured at **12:50:45 UTC / 19:50:45 WIB**. [Raw sanitized AWS metadata](evidence/as-built.json) and [32 passing live checks](evidence/aws-tests.json) are committed as evidence.
 
-**Application:** https://54.234.140.107 — accessible from the student's configured public IPv4 address only, while the lab remains active. nginx uses a self-signed lab certificate, so a normal browser trust warning is expected. The [public certificate](evidence/stockroom.crt) can be supplied to curl with `--cacert`; its private key is not published.
+**Recorded application endpoint:** https://54.234.140.107 — accessible only from the student's configured public IPv4 address during that deployment. The original session later displayed `00:00:00`, and the student reported ending the lab. This endpoint is historical and must not be assumed live. nginx uses a self-signed lab certificate, so a normal browser trust warning is expected. The [public certificate](evidence/stockroom.crt) can be supplied to curl with `--cacert`; its private key is not published.
 
 **Deployed Git commit at evidence capture:** `88015e8ec19455e87272d5b4a4be2f450d83a1e9`. Subsequent repository commits add documentation, evidence and helper refinements. The application code itself is unchanged by those documentation updates.
 
@@ -65,4 +65,4 @@ The first AWS test attempt encountered an Ubuntu systemd compatibility issue: `-
 - The self-signed certificate encrypts traffic but is not automatically trusted by browsers. It expires on 12 December 2026; the lab and endpoint are expected to disappear earlier.
 - Session expiry deletes AWS resources. Exported evidence, the public repository and the video must remain available independently.
 
-**Cleanup:** resources are intentionally left running for the student's demonstration and video. Cleanup has not been performed. Follow [CLEANUP.md](CLEANUP.md) after recording; remove only project resources, including the private bootstrap/evidence objects, and preserve lab-owned VPCs, subnets, roles and `vockey`.
+**Session/cleanup status:** the original session later displayed `00:00:00`, and the student reported ending the lab. The sandbox documentation specifies resource deletion at session end; deletion has not been independently rechecked. The evidence above records the running deployment at capture time. For any new deployment, follow [CLEANUP.md](CLEANUP.md) after recording and preserve lab-owned VPCs, subnets, roles and `vockey`.

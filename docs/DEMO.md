@@ -23,3 +23,7 @@ Explain unfamiliar concepts in your own words. A REST API accepts HTTP requests 
 - Demo/understanding (10): 3–5 minute accessible video with clear explanation.
 
 Submit according to the lecturer's format: `NIU_NamaLengkap_CC.pdf` or `.zip`, replacing NIU/name with your own. Include public repository/video links and verify both in a signed-out/incognito browser. Deadline from assignment: **10 December 2026, 23:59 WIB**. Keep exported evidence outside the temporary AWS environment, then clean up.
+
+## Where to put the final video link
+
+Upload the recording so the lecturer can access it without signing in. Replace the entire contents of the root `VIDEO_LINK.txt` file with that one public HTTPS URL. The submission cover links to this file, and `tools/build_submission.py` embeds the URL directly into the ZIP cover. Do not repeat the URL manually across multiple documents.

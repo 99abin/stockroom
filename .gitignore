@@ -13,5 +13,6 @@ instance/
 node_modules/
 .playwright-cli/
 output/
+dist/
 docs/evidence/*
 !docs/evidence/README.md

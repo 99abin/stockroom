@@ -1,12 +1,20 @@
 # Stockroom
 
+**Submission:** open [START_HERE.html](START_HERE.html) from the extracted ZIP, or read [SUBMISSION.md](SUBMISSION.md). **Public repository:** https://github.com/99abin/stockroom. **Video:** [VIDEO_LINK.txt](VIDEO_LINK.txt) — the only file to edit when the video is ready.
+
 A personal inventory manager built for an AWS Academy Cloud Computing final assignment. Register, sign in, manage products, upload images, monitor stock levels, and review recent changes through a responsive browser interface or REST API.
 
 **Status:** deployed and verified in AWS Academy on 10 December 2026. **32 live AWS checks passed**, alongside 30 local tests. See the [final as-built architecture](docs/AS_BUILT.md), [AWS results](docs/AWS_RESULTS.md), and [local validation](docs/VALIDATION.md).
 
-**Lab endpoint:** https://54.234.140.107 — restricted to the student's configured IP and available only while the lab/resources remain active. It uses a self-signed lab HTTPS certificate, so a browser trust warning is expected. The public repository and exported evidence remain usable after cleanup.
+**Historical lab endpoint:** https://54.234.140.107 — recorded during the tested deployment, restricted to the student's configured IP. The original lab session later expired/was ended, so this address must not be assumed live. The deployment used a self-signed HTTPS certificate. Exported evidence and the repository remain available after session end.
 
 ![Stockroom dashboard deployed on AWS](docs/evidence/aws-dashboard.png)
+
+## Submission ZIP
+
+All four deliverable categories are indexed in [SUBMISSION.md](SUBMISSION.md). Paste the public 3–5 minute video URL into `VIDEO_LINK.txt`, then run `python3 tools/build_submission.py`. The builder includes tracked source, dependencies/configuration, reviewed evidence, an offline HTML cover, an [SVG architecture diagram](docs/architecture.svg), a commit log and a restorable Git history bundle. It excludes credentials and local development data. Rename the resulting ZIP to your actual `NIU_NamaLengkap_CC.zip` before uploading.
+
+Before the video is available, `python3 tools/build_submission.py --allow-placeholder` creates a clearly named preview. The final build rejects a missing video link.
 
 ## Why this project
 
@@ -71,7 +79,7 @@ All deployed AWS resources are in **us-east-1**. Existing default VPC subnets an
 | LabRole via LabInstanceProfile | EC2 AWS API access | Predefined lab policy cannot be freely narrowed; verify actual permissions |
 | nginx + Gunicorn + systemd | TLS, application serving, restart management | OS configuration and certificates need maintenance |
 
-No load balancer, autoscaling, domain registration, or multi-region setup is required. This design demonstrates manual application recovery, not high availability. Whole-session deletion requires complete redeployment and evidence captured before expiry.
+No load balancer, autoscaling, domain registration, or multi-region setup is required. The tests demonstrate manual application recovery and automatic process recovery through systemd, not infrastructure high availability. Whole-session deletion requires complete redeployment and evidence captured before expiry.
 
 ## Project map
 
@@ -88,6 +96,9 @@ No load balancer, autoscaling, domain registration, or multi-region setup is req
 | `docs/DEMO.md` | 3–5 minute video outline and grading checklist |
 | `docs/CLEANUP.md` | Resource removal instructions |
 | `docs/AS_BUILT.md` | Final observed AWS architecture and resource configuration |
+| `SUBMISSION.md`, `START_HERE.html` | Submission cover, public repository/video references and deliverable index |
+| `VIDEO_LINK.txt` | Single place to paste the public demonstration URL |
+| `tools/build_submission.py` | Build and verify the ZIP, including portable Git history |
 
 ## Configuration
 

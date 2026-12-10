@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockroom — Cloud Computing Submission</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20334c;background:#eef3f8;font:16px/1.65 "Segoe UI",Arial,sans-serif}main{max-width:1060px;margin:40px auto;background:white;padding:44px 52px;border:1px solid #dbe4ee;border-radius:12px}header{border-bottom:2px solid #235b9d;padding-bottom:24px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}h1{font-size:36px;letter-spacing:-1px;margin:0}h2{font-size:22px;margin:32px 0 12px}p{margin:8px 0 16px}a{color:#1e5d9f;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #82b8ed;outline-offset:3px}.muted{color:#65788f}.links{padding:16px 20px;background:#eff5fc;border-left:4px solid #3277bf}.links p{margin:4px 0}table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}th,td{padding:11px 14px;border:1px solid #dfe6ef;text-align:left;vertical-align:top}th{background:#f2f6fb}.note{background:#fff7e4;padding:14px 18px;border:1px solid #eed8a2;border-radius:6px;font-size:14px}img{max-width:100%;height:auto;display:block;border:1px solid #e1e7ef;border-radius:6px}code{font-size:13px;background:#f2f5f8;padding:2px 5px}footer{margin-top:36px;padding-top:18px;border-top:1px solid #dfe6ef;font-size:13px;color:#65788f}@media(max-width:700px){main{margin:0;border:0;border-radius:0;padding:26px 20px}h1{font-size:30px}th,td{padding:8px}table{font-size:12px}}@media print{body{background:white}main{margin:0;border:0;padding:15px}a{color:#20334c}h2{break-after:avoid}tr,img{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><img src="stockroom/static/box.svg" alt="" width="44" height="44"><h1>Stockroom</h1></div><p class="muted">Cloud Computing Final Assignment · AWS Academy Cloud Foundations</p></header>
+<section class="links" aria-label="Submission links">
+<p><strong>Public repository:</strong> <a href="https://github.com/99abin/stockroom">https://github.com/99abin/stockroom</a></p>
+<p><strong>Video demonstration:</strong> <a id="video-link" href="https://drive.google.com/drive/folders/1cW_dcccAm2ZyWFZdL-8SSpBynonzY4iF?usp=sharing">Open the video demonstration</a></p>
+<p class="muted">The repository keeps the video URL in VIDEO_LINK.txt. The final ZIP builder embeds that URL here directly.</p>
+</section>
+<h2>Application and AWS solution</h2>
+<p>A personal inventory manager with registration/login, product management, image uploads, search/filtering, stock alerts, dashboard totals and an activity history.</p>
+<p>EC2 hosts Flask/Gunicorn behind nginx. RDS PostgreSQL stores users, sessions, products and activity. A private S3 bucket stores images. CloudWatch receives application logs. The existing LabInstanceProfile supplies temporary role credentials.</p>
+<div class="note"><strong>Session status:</strong> the original lab session subsequently expired/was ended. The saved endpoint and resource IDs describe the tested deployment on 10 December 2026. This offline package does not depend on the temporary app remaining online. The video should show a running deployment during recording.</div>
+<h2>As-built architecture</h2>
+<img src="docs/architecture.svg" alt="Browser connects by HTTPS to nginx and Flask on EC2 in the default VPC; EC2 connects over verified PostgreSQL TLS to private RDS, uses private S3 for images and sends logs to CloudWatch. Systems Manager manages EC2 through its agent.">
+<p><a href="docs/AS_BUILT.md">Detailed architecture and trade-offs</a> · <a href="docs/evidence/as-built.json">Actual AWS configuration and CloudWatch samples</a></p>
+<h2>Testing evidence</h2>
+<table><thead><tr><th>Area</th><th>Recorded result</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Live AWS testing</td><td>32 checks passed, using actual EC2, RDS and S3</td><td><a href="docs/evidence/aws-tests.json">Timestamped results</a></td></tr>
+<tr><td>Functionality</td><td>Register/login, CRUD, search, stock totals, image operations and activity</td><td><a href="docs/AWS_RESULTS.md">Results summary</a></td></tr>
+<tr><td>Persistence</td><td>Same RDS product ID and quantity after service stop/start and process crash</td><td><a href="docs/evidence/aws-tests.json">Persistence/recovery checks</a></td></tr>
+<tr><td>Security</td><td>Invalid/revoked tokens rejected; cross-user access denied; private storage and restricted network rules</td><td><a href="docs/evidence/as-built.json">Configuration</a> and <a href="docs/evidence/aws-tests.json">API checks</a></td></tr>
+<tr><td>Recovery</td><td>Manual service recovery and systemd restart after killing Gunicorn</td><td><a href="docs/evidence/aws-tests.json">Recovery results</a></td></tr>
+<tr><td>Local development</td><td>30 automated tests passed during development</td><td><a href="docs/VALIDATION.md">Local validation report</a> and <a href="tests/">test source</a></td></tr>
+</tbody></table>
+<img src="docs/evidence/aws-dashboard.png" alt="Live AWS Stockroom dashboard with three sample products, 27 units, USD 408 inventory value and two stock alerts.">
+<h2>Files for the lecturer</h2>
+<table><thead><tr><th>Deliverable</th><th>Location</th></tr></thead><tbody>
+<tr><td>Submission index</td><td><a href="SUBMISSION.md">SUBMISSION.md</a></td></tr>
+<tr><td>Source, dependencies and configuration</td><td><a href="stockroom/">stockroom/</a>, <a href="requirements.txt">requirements.txt</a>, <a href="requirements-dev.txt">requirements-dev.txt</a>, <a href="deploy/">deploy/</a></td></tr>
+<tr><td>README and API</td><td><a href="README.md">README.md</a>, <a href="docs/API.md">API.md</a></td></tr>
+<tr><td>Deployment</td><td><a href="docs/AUTOMATED_DEPLOYMENT.md">Automated deployment</a>, <a href="docs/DEPLOYMENT.md">manual alternative</a></td></tr>
+<tr><td>Cleanup</td><td><a href="docs/CLEANUP.md">CLEANUP.md</a></td></tr>
+<tr><td>Tests and evidence</td><td><a href="docs/AWS_RESULTS.md">AWS_RESULTS.md</a>, <a href="docs/TESTING.md">test plan</a>, <a href="docs/evidence/">evidence files</a></td></tr>
+<tr><td>Video plan</td><td><a href="docs/DEMO.md">DEMO.md</a></td></tr>
+<tr><td>History</td><td><a href="https://github.com/99abin/stockroom/commits/main/">Public commit history</a>. The generated submission ZIP also contains a readable commit log and a portable Git bundle.</td></tr>
+</tbody></table>
+<footer>This page and the SVG diagram open directly from the extracted ZIP without internet access. External repository/video links require internet. Markdown files can be read in a text editor or Markdown viewer. No AWS credentials, passwords, bearer tokens or private keys are included in the reviewed package.</footer>
+</main></body></html>
